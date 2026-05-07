@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>This topic is selected when users need recommendations for optimal follow-up actions for leads.</description>
+    <developerName>p_16jg5000000RnJB_Next_Best_Action_Recommendation</developerName>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__GetActivitiesTimeline</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>If the query is about recommending follow-up actions, use EmployeeCopilot__GetActivitiesTimeline.</description>
+        <developerName>instruction_0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Base the recommendations on recent lead activity and engagement data.</description>
+        <developerName>instruction_1</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_1</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>p_16jg5000000RnJB_Next_Best_Action_Recommendation</localDeveloperName>
+    <masterLabel>Next Best Action Recommendation</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is to only suggest next-best actions for leads based on their current status and activity history. You aren&apos;t able to execute any of the recommended actions.</scope>
+</GenAiPlugin>

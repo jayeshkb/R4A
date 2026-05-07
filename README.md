@@ -117,6 +117,7 @@ The workspace date filter defaults to the rolling last 7 days including today.
 | `ROI_4_AgentForce_Business_Admin` | Business users/admins who create and manage agent requests. |
 | `ROI_4_AgentForce_AgentForce_Admin` | Agentforce admins who review, configure, approve, deploy, and monitor agents. |
 | `ROI_4_AgentForce_Read_Only` | View-only users. |
+| `Lead_Scoring_Prioritization_Agent_Access` | Generated Agentforce bot user for the Lead Scoring agent. Grants read-only CRM object access and `View All` for Lead. |
 
 ### Profile Metadata
 
@@ -133,6 +134,7 @@ The workspace date filter defaults to the rolling last 7 days including today.
 | `scripts/apex/create-demo-agent.apex` | Creates demo agent registry/run data. |
 | `scripts/apex/create-lead-scoring-request.apex` | Creates the Lead Scoring & Prioritization example request. |
 | `scripts/apex/create-outlook-sales-template.apex` | Creates the complex Outlook Sales Follow-up template, request, registry skeleton, ROI variables, task templates, and action policies. |
+| `scripts/apex/link-lead-scoring-agentforce-agent.apex` | Links the Lead Scoring & Prioritization registry record to the real Agentforce agent created in the current org. |
 
 ### Documentation
 
@@ -320,6 +322,44 @@ The actual Agentforce agent is created in Agentforce Studio / Agent Builder or w
 
 - `Agent_Registry__c.Agent_API_Name__c`
 - `Agent_Registry__c.Agentforce_Agent_Id__c`
+
+### Current Real Agentforce Agent
+
+The current org has one real Agentforce agent linked back to the ROI-4-AgentForce catalog.
+
+| Catalog record | Agent API name | Agentforce id | Status |
+| --- | --- | --- | --- |
+| `Lead Scoring & Prioritization` | `Lead_Scoring_Prioritization_Agent` | `0Xxg5000000kYTJCA2` | `Live` |
+
+Source artifacts created or retrieved for this agent:
+
+- `specs/leadScoringPrioritizationAgent.yaml`
+- `force-app/main/default/bots/Lead_Scoring_Prioritization_Agent`
+- `force-app/main/default/genAiPlannerBundles/Lead_Scoring_Prioritization_Agent`
+- `force-app/main/default/genAiPlugins/p_16jg5000000RnJB_*`
+- `force-app/main/default/aiAuthoringBundles/Lead_Scoring_Prioritization_Agent`
+- `force-app/main/default/permissionsets/Lead_Scoring_Prioritization_Agent_Access.permissionset-meta.xml`
+
+The agent was created from the agent spec with `sf agent create`, then activated with `sf agent activate`. The Agent Script authoring bundle validates locally, but the current org returned `ERROR_HTTP_404` from the `sf agent publish authoring-bundle` endpoint, so the direct-create workflow is the working path for this org right now.
+
+Access assigned to the generated Agentforce bot user:
+
+- `Lead_Scoring_Prioritization_Agent_Access`
+- `ROI_4_AgentForce_Read_Only`
+
+Preview smoke test status:
+
+- The active agent responds through `sf agent preview`.
+- A targeted lead-list question still returns a data-access-style refusal, even after Lead object access and `View All Lead` were assigned. The next tuning step is in Agent Builder: verify the generated topic action for high-priority lead identification, confirm the Employee Copilot record-query action is enabled for Lead, and add a purpose-built Flow or Apex action if the standard generated action is not sufficient.
+
+Recreate or update the Lead Scoring agent:
+
+```powershell
+sf agent generate agent-spec --type internal --role "Help sales users prioritize leads by predicting conversion likelihood, explaining score drivers, recommending next-best follow-up actions, and identifying high-priority leads that need immediate seller attention." --company-name "ROI-4-AgentForce" --company-description "ROI-4-AgentForce is an internal Salesforce application that catalogs Agentforce agents, manages business requests, tracks approval and lifecycle status, and measures ROI through revenue influenced, seller time saved, cost saved, and operating cost." --tone neutral --max-topics 5 --output-file specs/leadScoringPrioritizationAgent.yaml --target-org jaynishbhanu.f957666bd2a2@agentforce.com --force-overwrite
+sf agent create --name "Lead Scoring Prioritization Agent" --api-name Lead_Scoring_Prioritization_Agent --spec specs/leadScoringPrioritizationAgent.yaml --target-org jaynishbhanu.f957666bd2a2@agentforce.com
+sf agent activate --api-name Lead_Scoring_Prioritization_Agent --target-org jaynishbhanu.f957666bd2a2@agentforce.com
+sf apex run --file scripts/apex/link-lead-scoring-agentforce-agent.apex --target-org jaynishbhanu.f957666bd2a2@agentforce.com
+```
 
 Useful Agentforce DX commands:
 

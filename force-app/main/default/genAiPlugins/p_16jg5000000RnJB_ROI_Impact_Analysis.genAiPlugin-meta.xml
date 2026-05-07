@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>This topic is selected when users need to measure ROI through revenue and cost metrics.</description>
+    <developerName>p_16jg5000000RnJB_ROI_Impact_Analysis</developerName>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__QueryRecords</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>If the query is about analyzing ROI metrics, use EmployeeCopilot__QueryRecords.</description>
+        <developerName>instruction_0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Provide a detailed breakdown of the ROI metrics as requested by the user.</description>
+        <developerName>instruction_1</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_1</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>p_16jg5000000RnJB_ROI_Impact_Analysis</localDeveloperName>
+    <masterLabel>ROI Impact Analysis</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is to only analyze and report on ROI metrics such as revenue influenced, seller time saved, and cost savings. You aren&apos;t able to modify ROI parameters or input new data.</scope>
+</GenAiPlugin>

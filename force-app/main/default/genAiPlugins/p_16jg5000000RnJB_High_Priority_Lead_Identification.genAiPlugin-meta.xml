@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>This topic is selected when users need to identify leads requiring immediate attention.</description>
+    <developerName>p_16jg5000000RnJB_High_Priority_Lead_Identification</developerName>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__QueryRecordsWithAggregate</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>If the query is about finding high-priority leads, use EmployeeCopilot__QueryRecordsWithAggregate.</description>
+        <developerName>instruction_0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Ensure the leads identified meet the criteria for urgency or importance as defined in the user input.</description>
+        <developerName>instruction_1</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_1</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>p_16jg5000000RnJB_High_Priority_Lead_Identification</localDeveloperName>
+    <masterLabel>High Priority Lead Identification</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is to only identify high-priority leads based on urgency criteria or engagement signals. You aren&apos;t able to reprioritize leads or change their status.</scope>
+</GenAiPlugin>

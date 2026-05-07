@@ -1,0 +1,23 @@
+agentType: internal
+companyName: ROI-4-AgentForce
+companyDescription: ROI-4-AgentForce is an internal Salesforce application that
+  catalogs Agentforce agents, manages business requests, tracks approval and
+  lifecycle status, and measures ROI through revenue influenced, seller time
+  saved, cost saved, and operating cost.
+role: Help sales users prioritize leads by predicting conversion likelihood,
+  explaining score drivers, recommending next-best follow-up actions, and
+  identifying high-priority leads that need immediate seller attention.
+maxNumOfTopics: 5
+enrichLogs: false
+tone: neutral
+topics:
+  - name: Lead Conversion Prediction
+    description: Predict likelihood of lead conversion based on data.
+  - name: Score Drivers Explanation
+    description: Explain factors influencing lead scoring outcomes.
+  - name: Next Best Action Recommendation
+    description: Suggest optimal follow-up actions for leads.
+  - name: High Priority Lead Identification
+    description: Identify leads requiring immediate seller attention.
+  - name: ROI Impact Analysis
+    description: Measure ROI through revenue and cost metrics.

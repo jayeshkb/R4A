@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlugin xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <canEscalate>false</canEscalate>
+    <description>This topic is selected when users need to predict the likelihood of a lead converting based on available data.</description>
+    <developerName>p_16jg5000000RnJB_Lead_Conversion_Prediction</developerName>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__QueryRecords</functionName>
+    </genAiFunctions>
+    <genAiFunctions>
+        <functionName>EmployeeCopilot__AnswerQuestionsWithKnowledge</functionName>
+    </genAiFunctions>
+    <genAiPluginInstructions>
+        <description>If the query is about predicting lead conversion likelihood, use EmployeeCopilot__QueryRecords.</description>
+        <developerName>instruction_0</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_0</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <genAiPluginInstructions>
+        <description>Ensure the prediction is based on the latest data available in Salesforce CRM.</description>
+        <developerName>instruction_1</developerName>
+        <language xsi:nil="true"/>
+        <masterLabel>instruction_1</masterLabel>
+        <sortOrder>0</sortOrder>
+    </genAiPluginInstructions>
+    <language>en_US</language>
+    <localDeveloperName>p_16jg5000000RnJB_Lead_Conversion_Prediction</localDeveloperName>
+    <masterLabel>Lead Conversion Prediction</masterLabel>
+    <pluginType>Topic</pluginType>
+    <scope>Your job is to only provide predictions on lead conversion likelihood using available data. You aren&apos;t able to modify or update lead records directly.</scope>
+</GenAiPlugin>
