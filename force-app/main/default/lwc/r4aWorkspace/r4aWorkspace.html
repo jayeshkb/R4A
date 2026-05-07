@@ -1,0 +1,135 @@
+<template>
+    <section class="workspace">
+        <div class="toolbar">
+            <div>
+                <h1>ROI-4-AgentForce</h1>
+                <p>{windowLabel}</p>
+            </div>
+            <div class="filters">
+                <lightning-input
+                    type="date"
+                    label="Start"
+                    value={startDate}
+                    onchange={handleStartChange}
+                ></lightning-input>
+                <lightning-input
+                    type="date"
+                    label="End"
+                    value={endDate}
+                    onchange={handleEndChange}
+                ></lightning-input>
+                <lightning-button-icon
+                    icon-name="utility:refresh"
+                    alternative-text="Refresh"
+                    title="Refresh"
+                    onclick={refresh}
+                ></lightning-button-icon>
+            </div>
+        </div>
+
+        <template if:true={errorMessage}>
+            <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                <span>{errorMessage}</span>
+            </div>
+        </template>
+
+        <template if:true={data}>
+            <div class="metric-grid">
+                <article>
+                    <span>Agents</span>
+                    <strong>{totalAgents}</strong>
+                </article>
+                <article>
+                    <span>Live</span>
+                    <strong>{liveAgents}</strong>
+                </article>
+                <article>
+                    <span>Runs</span>
+                    <strong>{totalRuns}</strong>
+                </article>
+                <article>
+                    <span>ROI</span>
+                    <strong>{aggregateRoi}</strong>
+                </article>
+                <article>
+                    <span>Pending</span>
+                    <strong>{pendingDeploymentRequests}</strong>
+                </article>
+            </div>
+
+            <div class="content-grid">
+                <section class="panel library">
+                    <div class="panel-header">
+                        <h2>Agent Library</h2>
+                        <div class="panel-actions">
+                            <lightning-button-icon
+                                icon-name="utility:table"
+                                alternative-text="Open agents"
+                                title="Open agents"
+                                onclick={openAgents}
+                            ></lightning-button-icon>
+                            <lightning-button
+                                label="New Request"
+                                icon-name="utility:add"
+                                onclick={newRequest}
+                            ></lightning-button>
+                        </div>
+                    </div>
+                    <lightning-datatable
+                        key-field="id"
+                        data={agents}
+                        columns={columns}
+                        hide-checkbox-column
+                        onrowaction={handleRowAction}
+                    ></lightning-datatable>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-header">
+                        <h2>Run Mix</h2>
+                    </div>
+                    <dl class="status-list">
+                        <div>
+                            <dt>Successful</dt>
+                            <dd>{successfulRuns}</dd>
+                        </div>
+                        <div>
+                            <dt>Escalated</dt>
+                            <dd>{escalatedRuns}</dd>
+                        </div>
+                        <div>
+                            <dt>Cost Saved</dt>
+                            <dd>{totalCostSaved}</dd>
+                        </div>
+                        <div>
+                            <dt>Revenue</dt>
+                            <dd>{totalRevenueInfluenced}</dd>
+                        </div>
+                        <div>
+                            <dt>Operating Cost</dt>
+                            <dd>{totalCost}</dd>
+                        </div>
+                    </dl>
+                </section>
+            </div>
+
+            <section class="panel request-panel">
+                <div class="panel-header">
+                    <h2>Agent Requests</h2>
+                    <lightning-button
+                        label="New Request"
+                        icon-name="utility:add"
+                        onclick={newRequest}
+                    ></lightning-button>
+                </div>
+                <lightning-datatable
+                    key-field="id"
+                    data={requests}
+                    columns={requestColumns}
+                    hide-checkbox-column
+                    onrowaction={handleRequestRowAction}
+                ></lightning-datatable>
+            </section>
+        </template>
+    </section>
+</template>

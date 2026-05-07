@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Profile xmlns="http://soap.sforce.com/2006/04/metadata">
+    <layoutAssignments>
+        <layout>Agent_ROI_Template__c-Agent ROI Template Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Agent_Template__c-Agent Template Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Agent_Registry__c-Agent Registry Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Agent_Task_Template__c-Agent Task Template Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Agent_Action_Policy__c-Agent Action Policy Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Agent_Run__c-Agent Run Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Agent_Run_Metric__c-Agent Run Metric Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Agent_ROI_Variable__c-Agent ROI Variable Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Agent_ROI_Result__c-Agent ROI Result Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Agent_Deployment_Request__c-Agent Deployment Request Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Agent_Deployment_Log__c-Agent Deployment Log Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
+        <layout>Agent_Action_Log__c-Agent Action Log Layout</layout>
+    </layoutAssignments>
+</Profile>

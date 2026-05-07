@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <formFactors>Large</formFactors>
+    <formFactors>Small</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>true</isNavPersonalizationDisabled>
+    <label>ROI-4-AgentForce</label>
+    <navType>Standard</navType>
+    <tabs>R4A_Workspace</tabs>
+    <tabs>Agent_ROI_Template__c</tabs>
+    <tabs>Agent_Template__c</tabs>
+    <tabs>Agent_Registry__c</tabs>
+    <tabs>Agent_Task_Template__c</tabs>
+    <tabs>Agent_Action_Policy__c</tabs>
+    <tabs>Agent_Run__c</tabs>
+    <tabs>Agent_Run_Metric__c</tabs>
+    <tabs>Agent_ROI_Variable__c</tabs>
+    <tabs>Agent_ROI_Result__c</tabs>
+    <tabs>Agent_Deployment_Request__c</tabs>
+    <tabs>Agent_Deployment_Log__c</tabs>
+    <tabs>Agent_Action_Log__c</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>
