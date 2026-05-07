@@ -5,6 +5,8 @@
     <columns>Agent_API_Name__c</columns>
     <columns>Agent_Type__c</columns>
     <columns>Status__c</columns>
+    <columns>Business_Purpose__c</columns>
+    <columns>Is_Discoverable__c</columns>
     <columns>Business_Owner__c</columns>
     <columns>AgentForce_Admin__c</columns>
     <filterScope>Everything</filterScope>

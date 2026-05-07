@@ -38,4 +38,14 @@ request = [
     WHERE Id = :request.Id
 ];
 
+if (request.Agent__c != null) {
+    update new Agent_Registry__c(
+        Id = request.Agent__c,
+        Business_Purpose__c = 'Help sellers identify which leads to pursue first using predictive scoring and prioritization.',
+        Capabilities__c = 'Scores leads; explains score drivers; prioritizes follow-up; alerts owners for high-priority leads.',
+        Usage_Instructions__c = 'Track this requested agent through approval. Once a real Agentforce agent is created and linked, this registry entry becomes the business catalog record.',
+        Is_Discoverable__c = true
+    );
+}
+
 System.debug('Lead scoring request: ' + request.Id + ' ' + request.Name + ' status=' + request.Status__c + ' template=' + request.Template__r.Name + ' agent=' + request.Agent__c);

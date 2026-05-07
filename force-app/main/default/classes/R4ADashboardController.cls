@@ -3,6 +3,7 @@ public with sharing class R4ADashboardController {
         @AuraEnabled public Date periodStart { get; set; }
         @AuraEnabled public Date periodEnd { get; set; }
         @AuraEnabled public Integer totalAgents { get; set; }
+        @AuraEnabled public Integer readyAgents { get; set; }
         @AuraEnabled public Integer liveAgents { get; set; }
         @AuraEnabled public Integer pendingDeploymentRequests { get; set; }
         @AuraEnabled public Integer totalRuns { get; set; }
@@ -17,6 +18,7 @@ public with sharing class R4ADashboardController {
 
         public DashboardData() {
             totalAgents = 0;
+            readyAgents = 0;
             liveAgents = 0;
             pendingDeploymentRequests = 0;
             totalRuns = 0;
@@ -35,6 +37,13 @@ public with sharing class R4ADashboardController {
         @AuraEnabled public String name { get; set; }
         @AuraEnabled public String status { get; set; }
         @AuraEnabled public String agentType { get; set; }
+        @AuraEnabled public String agentApiName { get; set; }
+        @AuraEnabled public String agentforceAgentId { get; set; }
+        @AuraEnabled public String businessPurpose { get; set; }
+        @AuraEnabled public String capabilities { get; set; }
+        @AuraEnabled public String usageInstructions { get; set; }
+        @AuraEnabled public String availability { get; set; }
+        @AuraEnabled public Boolean hasAgentforceLink { get; set; }
         @AuraEnabled public Integer runCount { get; set; }
         @AuraEnabled public Integer successCount { get; set; }
         @AuraEnabled public Integer escalationCount { get; set; }
@@ -49,6 +58,13 @@ public with sharing class R4ADashboardController {
             name = agent.Name;
             status = agent.Status__c;
             agentType = agent.Agent_Type__c;
+            agentApiName = agent.Agent_API_Name__c;
+            agentforceAgentId = agent.Agentforce_Agent_Id__c;
+            businessPurpose = agent.Business_Purpose__c;
+            capabilities = agent.Capabilities__c;
+            usageInstructions = agent.Usage_Instructions__c;
+            hasAgentforceLink = !String.isBlank(agent.Agentforce_Agent_Id__c);
+            availability = getAvailability(agent.Status__c, hasAgentforceLink);
             lastDeployedAt = agent.Last_Deployed_At__c;
             runCount = 0;
             successCount = 0;
@@ -108,8 +124,10 @@ public with sharing class R4ADashboardController {
         DateTime endDateTime = DateTime.newInstance(data.periodEnd.addDays(1), Time.newInstance(0, 0, 0, 0));
 
         List<Agent_Registry__c> agents = [
-            SELECT Id, Name, Status__c, Agent_Type__c, Last_Deployed_At__c
+            SELECT Id, Name, Status__c, Agent_Type__c, Agent_API_Name__c, Agentforce_Agent_Id__c,
+                Business_Purpose__c, Capabilities__c, Usage_Instructions__c, Last_Deployed_At__c
             FROM Agent_Registry__c
+            WHERE Is_Discoverable__c = TRUE
             ORDER BY LastModifiedDate DESC
             LIMIT 100
         ];
@@ -123,6 +141,9 @@ public with sharing class R4ADashboardController {
 
             if (agent.Status__c == 'Live') {
                 data.liveAgents++;
+            }
+            if (summary.availability == 'Ready to Use') {
+                data.readyAgents++;
             }
         }
 
@@ -204,5 +225,30 @@ public with sharing class R4ADashboardController {
         }
 
         return ((zeroIfNull(costSaved) + zeroIfNull(revenueInfluenced) - safeOperatingCost) / safeOperatingCost) * 100;
+    }
+
+    private static String getAvailability(String status, Boolean hasAgentforceLink) {
+        if (status == 'Live' && hasAgentforceLink) {
+            return 'Ready to Use';
+        }
+        if (status == 'Live') {
+            return 'Live - Link Needed';
+        }
+        if (status == 'Approved' || status == 'Deploying') {
+            return 'Coming Soon';
+        }
+        if (status == 'Submitted' || status == 'Pending Approval') {
+            return 'Requested';
+        }
+        if (status == 'Rejected') {
+            return 'Not Approved';
+        }
+        if (status == 'Deployment Failed') {
+            return 'Needs Attention';
+        }
+        if (status == 'Retired') {
+            return 'Retired';
+        }
+        return 'Draft';
     }
 }

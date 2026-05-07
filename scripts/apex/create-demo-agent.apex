@@ -33,6 +33,12 @@ if (existingAgents.isEmpty()) {
     agent = existingAgents[0];
 }
 
+agent.Business_Purpose__c = 'Help sales teams qualify inbound leads, enrich account context, and route high-potential prospects faster.';
+agent.Capabilities__c = 'Qualifies inbound leads; enriches account and contact context; creates seller follow-up summaries; routes qualified prospects; escalates pricing exceptions.';
+agent.Usage_Instructions__c = 'Use this demo catalog entry to understand the expected Agent Registry shape. After a real Agentforce agent is linked, business users can open this registry record to find launch and access details.';
+agent.Is_Discoverable__c = true;
+update agent;
+
 List<Agent_Action_Policy__c> existingPolicies = [
     SELECT Id
     FROM Agent_Action_Policy__c

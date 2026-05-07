@@ -31,6 +31,9 @@ public without sharing class R4AAgentLifecycleService {
             if (String.isBlank(agent.Current_Version__c)) {
                 agent.Current_Version__c = '0.1';
             }
+            if (agent.Is_Discoverable__c == null) {
+                agent.Is_Discoverable__c = true;
+            }
             if (agent.ROI_Template__c == null && !String.isBlank(agent.Agent_Type__c)) {
                 agent.ROI_Template__c = defaultTemplateIdsByType.get(agent.Agent_Type__c);
             }
@@ -167,7 +170,11 @@ public without sharing class R4AAgentLifecycleService {
             agentsToInsert.add(new Agent_Registry__c(
                 Name = request.Use_Case_Name__c,
                 Agent_Type__c = String.isBlank(request.Category__c) ? 'Sales' : request.Category__c,
-                Business_Owner__c = request.Requested_By__c
+                Business_Owner__c = request.Requested_By__c,
+                Business_Purpose__c = request.Use_Case_Description__c,
+                Capabilities__c = request.Requested_Actions__c,
+                Usage_Instructions__c = 'This requested agent is not live yet. Track the linked deployment request for approval and availability.',
+                Is_Discoverable__c = true
             ));
         }
 

@@ -11,22 +11,28 @@ const COLUMNS = [
         wrapText: true
     },
     {
+        label: 'Purpose',
+        fieldName: 'businessPurpose',
+        type: 'text',
+        wrapText: true
+    },
+    {
         label: 'Type',
         fieldName: 'agentType',
         type: 'text',
-        fixedWidth: 110
+        fixedWidth: 100
     },
     {
-        label: 'Status',
-        fieldName: 'status',
+        label: 'Availability',
+        fieldName: 'availability',
         type: 'text',
-        fixedWidth: 140
+        fixedWidth: 150
     },
     {
-        label: 'Runs',
-        fieldName: 'runCount',
-        type: 'number',
-        fixedWidth: 90
+        label: 'Capabilities',
+        fieldName: 'capabilities',
+        type: 'text',
+        wrapText: true
     },
     {
         label: 'ROI %',
@@ -154,6 +160,10 @@ export default class R4aWorkspace extends NavigationMixin(LightningElement) {
 
     get liveAgents() {
         return this.data ? this.data.liveAgents : 0;
+    }
+
+    get readyAgents() {
+        return this.data ? this.data.readyAgents : 0;
     }
 
     get totalRuns() {

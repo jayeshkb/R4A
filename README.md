@@ -132,6 +132,7 @@ The workspace date filter defaults to the rolling last 7 days including today.
 | `scripts/apex/seed-roi4af-v1.apex` | Seeds ROI templates, agent templates, task templates, policies, and ROI variables. |
 | `scripts/apex/create-demo-agent.apex` | Creates demo agent registry/run data. |
 | `scripts/apex/create-lead-scoring-request.apex` | Creates the Lead Scoring & Prioritization example request. |
+| `scripts/apex/create-outlook-sales-template.apex` | Creates the complex Outlook Sales Follow-up template, request, registry skeleton, ROI variables, task templates, and action policies. |
 
 ### Documentation
 
@@ -311,6 +312,29 @@ It does not currently:
 - Populate `Agent_ROI_Result__c`.
 - Apply metric filters such as `Metric_Name__c = 'Meetings_Booked'`.
 
+## Actual Agentforce Agent Handoff
+
+The records in `Agent_Registry__c`, `Agent_Template__c`, and `Agent_Deployment_Request__c` are ROI-4-AgentForce governance records. They do not create the live Agentforce agent by themselves.
+
+The actual Agentforce agent is created in Agentforce Studio / Agent Builder or with Agentforce DX. After the real agent exists, copy its API name or runtime identifier into:
+
+- `Agent_Registry__c.Agent_API_Name__c`
+- `Agent_Registry__c.Agentforce_Agent_Id__c`
+
+Useful Agentforce DX commands:
+
+```powershell
+sf org open authoring-bundle --target-org jaynishbhanu.f957666bd2a2@agentforce.com
+sf agent generate agent-spec --target-org jaynishbhanu.f957666bd2a2@agentforce.com --type internal --role "Help sales users summarize Outlook email context, draft approved follow-up, check calendar availability, and create Salesforce follow-up tasks." --company-name "ROI-4-AgentForce Demo" --company-description "Salesforce-native Agentforce governance and ROI demo."
+sf agent generate authoring-bundle --target-org jaynishbhanu.f957666bd2a2@agentforce.com --spec specs/agentSpec.yaml --name "Outlook Sales Follow-up Agent" --api-name Outlook_Sales_Followup_Agent
+sf agent validate authoring-bundle --target-org jaynishbhanu.f957666bd2a2@agentforce.com --api-name Outlook_Sales_Followup_Agent
+sf agent publish authoring-bundle --target-org jaynishbhanu.f957666bd2a2@agentforce.com --api-name Outlook_Sales_Followup_Agent
+sf agent activate --target-org jaynishbhanu.f957666bd2a2@agentforce.com --api-name Outlook_Sales_Followup_Agent
+sf org open agent --target-org jaynishbhanu.f957666bd2a2@agentforce.com --api-name Outlook_Sales_Followup_Agent
+```
+
+For Outlook or Microsoft 365 integration, the live Agentforce agent should call Salesforce actions that are backed by a controlled integration layer, such as Apex invocable methods, Apex REST actions, Flow actions, or an external middleware service that calls Microsoft Graph through approved OAuth credentials. The seeded action policy intentionally blocks direct email sending until OAuth scopes, consent, and human approval are configured.
+
 ## Useful Commands
 
 Deploy the app metadata:
@@ -341,6 +365,12 @@ Create the Lead Scoring & Prioritization request:
 
 ```powershell
 sf apex run --file scripts/apex/create-lead-scoring-request.apex --target-org jaynishbhanu.f957666bd2a2@agentforce.com
+```
+
+Create the complex Outlook Sales Follow-up template/request:
+
+```powershell
+sf apex run --file scripts/apex/create-outlook-sales-template.apex --target-org jaynishbhanu.f957666bd2a2@agentforce.com
 ```
 
 Assign an admin permission set:
