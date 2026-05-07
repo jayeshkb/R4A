@@ -117,6 +117,57 @@ if (existingRuns.isEmpty()) {
     };
 }
 
+List<Agent_Run__c> demoRuns = [
+    SELECT Id, Run_Start__c
+    FROM Agent_Run__c
+    WHERE Agent__c = :agent.Id
+    ORDER BY Run_Start__c
+];
+
+if (!demoRuns.isEmpty()) {
+    Set<Id> demoRunIds = new Set<Id>();
+    for (Agent_Run__c demoRun : demoRuns) {
+        demoRunIds.add(demoRun.Id);
+    }
+
+    Integer existingMetricCount = [
+        SELECT COUNT()
+        FROM Agent_Run_Metric__c
+        WHERE Agent_Run__c IN :demoRunIds
+    ];
+
+    if (existingMetricCount == 0) {
+        List<Agent_Run_Metric__c> metricsToInsert = new List<Agent_Run_Metric__c>();
+        Integer runIndex = 0;
+        for (Agent_Run__c demoRun : demoRuns) {
+            Decimal timeSaved = runIndex == 0 ? 18 : runIndex == 1 ? 14 : 8;
+            Decimal meetingsBooked = runIndex == 0 ? 2 : runIndex == 1 ? 1 : 0;
+            Decimal opportunitiesAssisted = runIndex == 0 ? 3 : runIndex == 1 ? 2 : 1;
+
+            metricsToInsert.add(new Agent_Run_Metric__c(
+                Agent_Run__c = demoRun.Id,
+                Metric_Name__c = 'Time_Saved_Minutes',
+                Metric_Value__c = timeSaved,
+                Metric_Unit__c = 'Minutes'
+            ));
+            metricsToInsert.add(new Agent_Run_Metric__c(
+                Agent_Run__c = demoRun.Id,
+                Metric_Name__c = 'Meetings_Booked',
+                Metric_Value__c = meetingsBooked,
+                Metric_Unit__c = 'Count'
+            ));
+            metricsToInsert.add(new Agent_Run_Metric__c(
+                Agent_Run__c = demoRun.Id,
+                Metric_Name__c = 'Opportunities_Assisted',
+                Metric_Value__c = opportunitiesAssisted,
+                Metric_Unit__c = 'Count'
+            ));
+            runIndex++;
+        }
+        insert metricsToInsert;
+    }
+}
+
 List<Agent_Deployment_Request__c> existingRequests = [
     SELECT Id
     FROM Agent_Deployment_Request__c
